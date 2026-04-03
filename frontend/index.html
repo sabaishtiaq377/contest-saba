@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fake Job Detector</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src='https://unpkg.com/tesseract.js@4/dist/tesseract.min.js'></script>
+</head>
+<body>
+
+  <header>
+    <h1>🔍 Fake Job Detector</h1>
+    <p>Paste a job posting or upload an image to check if it's real or fake</p>
+  </header>
+
+  <main>
+    <section class="input-section">
+
+      <label for="jobText">Job Posting Text:</label>
+      <textarea id="jobText" rows="8" placeholder="Paste the job description here..."></textarea>
+
+      <div class="divider">— OR —</div>
+
+      <label for="imageUpload">Upload Job Image:</label>
+      <input type="file" id="imageUpload" accept="image/*" />
+      <img id="previewImg" src="" alt="" style="display:none; max-width:100%; margin-top:10px; border-radius:8px;" />
+      <p id="ocrStatus" style="display:none; color:#4a90e2; margin-top:8px;">📖 Reading image...</p>
+
+      <button id="analyzeBtn">Analyze Job</button>
+    </section>
+
+    <section class="result-section" id="resultBox" style="display:none;">
+      <h2>Analysis Result</h2>
+      <div class="score-box">
+        <p>Risk Score: <span id="riskScore">--</span> / 100</p>
+        <p>Verdict: <span id="verdict">--</span></p>
+      </div>
+      <div class="flags-box">
+        <h3>Red Flags Found:</h3>
+        <ul id="flagList"></ul>
+      </div>
+    </section>
+  </main>
+  <!-- Chatbot -->
+<div class="chat-container">
+  <div class="chat-header">
+    🤖 Job Safety Assistant
+  </div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="bot-message">
+      Hi! I am your Job Safety Assistant. Ask me anything about fake jobs!
+    </div>
+  </div>
+  <div class="chat-input-box">
+    <input type="text" id="chatInput" placeholder="Ask me anything..." />
+    <button id="chatBtn">Send</button>
+  </div>
+</div>
+
+  <script src="app.js"></script>
+</body>
+</html>
